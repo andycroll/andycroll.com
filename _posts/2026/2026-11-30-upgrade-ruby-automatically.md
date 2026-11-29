@@ -1,6 +1,6 @@
 ---
 title: "Upgrade Ruby Automatically"
-description: "A set-and-forget GitHub Action that gets you onto new Ruby versions the week they ship"
+description: "Ruby just fixed seven security holes. Upgrade now, and let a GitHub Action do it next time"
 layout: article
 category: ruby
 date: 2026-11-30 02:00
@@ -9,9 +9,11 @@ image:
   alt: "A robotic arm placing a red gem onto a conveyor belt"
 ---
 
-New Ruby releases bring security fixes, bug fixes and performance improvements. The sooner you're on them, the sooner you get those, and the smaller each upgrade is.
+On 18 November the Ruby team [fixed seven vulnerabilities](https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/) in the regular expression engine and string case conversion. Several have working proofs of concept for remote code execution. Every version of Ruby before 4.0.10, 3.4.13 and 3.3.14 is affected.
 
-Nobody pings you when a new Ruby ships, so let GitHub do it. Once a week, this workflow checks for a newer Ruby, opens a pull request bumping `.ruby-version` and `Gemfile.lock`, and merges it when your CI passes.
+If your `.ruby-version` says anything older, upgrade today. Ruby 3.2 and earlier won't get the fix at all.
+
+Then make sure you never have to notice the next one yourself. Once a week, this workflow checks for a newer Ruby, opens a pull request bumping `.ruby-version` and `Gemfile.lock`, and merges it when your CI passes.
 
 ## Add the workflow
 
@@ -107,7 +109,9 @@ The version list comes from `ruby/setup-ruby` itself, so it never proposes a Rub
 
 ## Why?
 
-Small upgrades are easy upgrades. A patch release that lands the week it ships is a one-line change your tests have already checked. Six months of drift is a job someone has to plan.
+Security releases get exploited after they're announced, because the fix shows attackers where to look. The gap between Ruby shipping a patch and you running it is the gap you're exposed. This closes it to a week, without anyone having to read the Ruby news.
+
+Small upgrades are also easy upgrades. A patch release is a one-line change your tests have already checked. Six months of drift is a job someone has to plan.
 
 GitHub holds CI on pull requests opened by `github-actions[bot]` until someone approves it, so without the approve step the pull request sits blocked. With it, the built-in `GITHUB_TOKEN` is enough. No personal access token to create, scope or renew.
 
@@ -117,6 +121,6 @@ Auto-merge is only as good as your tests. Make sure the required check is your r
 
 The workflow approves its own CI run, skipping a check GitHub added on purpose. That's safe because the workflow wrote the change itself: one line in `.ruby-version` and the lockfile. Don't copy the approve step into anything that builds its changes from outside input.
 
-It moves to the newest stable Ruby, minor and major releases included. New Ruby versions ship on Christmas Day, so expect a pull request soon after. To stay on patches, filter `latest` to your current `MAJOR.MINOR`, e.g. `grep "^${current%.*}\."`.
+It moves to the newest stable Ruby, minor and major releases included, so an app on 3.3 gets a pull request for 4.0, not 3.3.14. New Ruby versions ship on Christmas Day, so expect a pull request soon after. To get only the patch releases for your series, filter `latest` to your current `MAJOR.MINOR`, e.g. `grep "^${current%.*}\."`.
 
 A merge made with `GITHUB_TOKEN` doesn't trigger `push` workflows on `main`. If you deploy on push, the new Ruby goes out with your next deploy.
