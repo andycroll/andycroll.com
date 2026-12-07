@@ -23,6 +23,8 @@ rails app:template LOCATION=https://railstemplates.org/update-ruby/template
 
 This creates `.github/workflows/update-ruby.yml`. Once a week it checks for the newest Ruby that `ruby/setup-ruby` can install, bumps `.ruby-version`, `Gemfile.lock` and your `Dockerfile`, runs your tests on it, and opens a pull request. Then it approves that pull request's CI run and turns on auto-merge.
 
+Not on Rails? The workflow works for any Ruby project with a `.ruby-version`, Sinatra apps and Jekyll sites included. Copy the YAML from the [template page](https://railstemplates.org/update-ruby#not-using-rails) into `.github/workflows/update-ruby.yml` and set `TEST_COMMAND` at the top, e.g. `bundle exec rake test` or `bundle exec jekyll build`.
+
 Before it can merge anything, allow GitHub Actions to create and approve pull requests, allow auto-merge, and require your CI check on `main`. The [template page](https://railstemplates.org/update-ruby#prerequisites) has the details.
 
 ## Why?
@@ -41,4 +43,4 @@ The workflow approves its own CI run, skipping a check GitHub added on purpose. 
 
 It moves to the newest stable Ruby, minor and major releases included, so an app on 3.3 gets a pull request for 4.0, not 3.3.14. New Ruby versions ship on Christmas Day, so expect a pull request soon after. To get only the patch releases for your series, filter the version check in the workflow to your current `MAJOR.MINOR`.
 
-Its test step runs `bin/rails test`. If you use RSpec, change that line.
+`TEST_COMMAND` defaults to `bin/rails db:test:prepare test`. If you use RSpec, change it to `bundle exec rspec`.
