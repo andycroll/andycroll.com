@@ -1,0 +1,3 @@
+#!/bin/sh
+# Index the built site in _site/ for /search/.
+exec npx --yes pagefind@1.6.0 --site _site "$@"

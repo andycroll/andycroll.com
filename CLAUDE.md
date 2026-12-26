@@ -73,6 +73,10 @@ Photos are product shots on a white background, 1200px square (`images/uses/<slu
 
 `/now/` is in the feeds too (`_plugins/now_in_feed.rb`): bump `date` (or set `last_modified_at`) in `now.md` and the rewrite goes out as a new entry.
 
+## Search
+
+`/search/` runs [Pagefind](https://pagefind.app/) in the browser (`assets/js/search.js` on the Pagefind JS API). `bin/search-index` indexes `_site/` into `_site/pagefind/` after `jekyll build`, in both workflows. Only elements marked `data-pagefind-body` are indexed, which `_layouts/article.html` sets, so posts and `/now/` are searchable and other pages are not; mark promos inside it `data-pagefind-ignore`. Pagefind's WebAssembly needs `'wasm-unsafe-eval'` in the CSP `script-src` in `_headers`. `jekyll serve` rebuilds `_site/` without the index, so to try search locally run `bundle exec jekyll build && bin/search-index` and serve `_site/`.
+
 ## Share cards
 
 Every post and page at a directory URL has a 1200×630 share card at `/og/<url>-<fingerprint>.jpg` (`/og/index-<fingerprint>.jpg` for the home page), used as its `og:image`/`twitter:image` by `head.html`. `_plugins/og_cards.rb` sets `og_image` on each page; set `og_card: false` to opt a page out. The fingerprint hashes everything the card is drawn from (title, description, date, hero or /uses/ pictures, and the shared files in `OgCards::SHARED_FILES`), so it changes only when the card would look different; add a file there if the card layout starts using it. Cards are drawn at deploy, not committed: a build with `OG_CARDS=1` also renders each card as a page at `/og-cards/<url>-<fingerprint>/` (`_layouts/og_card.html`), then `bin/og-cards` screenshots them with headless Chrome (Ferrum) into `_site/og/` and deletes the card pages. It keeps drawings in `.og-cards-cache/` (gitignored) by fingerprint and only draws new ones, so unchanged cards keep identical bytes and aren't re-uploaded; both workflows restore and save that cache with `actions/cache`. Locally:

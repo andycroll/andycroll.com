@@ -21,6 +21,8 @@ jobs:
     - name: Run Build
       run: |
         bundle exec jekyll build --future
+    - name: Build search index
+      run: bin/search-index
     - name: Check links
       uses: untitaker/hyperlink@0.3.2
       with:
