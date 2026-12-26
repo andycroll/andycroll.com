@@ -1,0 +1,32 @@
+---
+layout: default
+title: "Search"
+description: "Search articles on andycroll.com."
+permalink: /search/
+---
+<div class="p-3 max-w-3xl mx-auto">
+  <h1 class="font-serif text-3xl md:text-4xl mb-4">Search</h1>
+
+  <form action="/search/" method="get" role="search" class="mb-8" data-search-form>
+    <label for="search-input" class="sr-only">Search articles</label>
+    <input
+      id="search-input"
+      name="q"
+      type="search"
+      autocomplete="off"
+      placeholder="Search articles, e.g. ActiveRecord"
+      class="w-full placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-800 dark:text-stone-200 dark:bg-slate-700 ring-slate-100 dark:ring-slate-600 rounded"
+      data-search-input
+    >
+  </form>
+
+  <p class="text-sm text-stone-500 dark:text-stone-400 mb-4" aria-live="polite" data-search-status></p>
+
+  <ol class="[&_mark]:bg-red-100 [&_mark]:text-inherit dark:[&_mark]:bg-red-900/60" data-search-results></ol>
+
+  <noscript>
+    <p>Search needs JavaScript. Browse <a class="underline decoration-red-700" href="/ruby/">all Ruby articles</a> instead.</p>
+  </noscript>
+</div>
+
+<script src="/assets/js/search.js" type="module"></script>

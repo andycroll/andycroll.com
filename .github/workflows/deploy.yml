@@ -50,6 +50,9 @@ jobs:
           OG_CARDS: "1"
         run: bundle exec jekyll build
 
+      - name: Build search index
+        run: bin/search-index
+
       - name: Draw share cards
         run: bin/og-cards
 
