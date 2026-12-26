@@ -1,0 +1,48 @@
+---
+layout: default
+title: "Page not found"
+description: "This page has moved or never existed."
+permalink: /404.html
+sitemap: false
+---
+<article class="p-3 max-w-3xl mx-auto">
+  <h1 class="font-serif text-3xl md:text-4xl mb-4">Page not found</h1>
+
+  <p class="text-lg mb-6">
+    This site has been around since 2008 and the URLs have changed a few times. The page you want might have moved.
+  </p>
+
+  <form action="https://duckduckgo.com/" method="get" class="flex gap-2 mb-10 max-w-md">
+    <input type="hidden" name="sites" value="andycroll.com">
+    <label for="q" class="sr-only">Search andycroll.com</label>
+    <input
+      id="q"
+      name="q"
+      type="search"
+      placeholder="Search andycroll.com"
+      class="flex-1 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-800 dark:text-stone-200 dark:bg-slate-700 ring-slate-100 dark:ring-slate-600 rounded"
+    >
+    <button
+      type="submit"
+      class="flex-none rounded-md bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800 cursor-pointer"
+    >
+      Search
+    </button>
+  </form>
+
+  <h2 class="font-serif text-xl mb-2">Recent Ruby articles</h2>
+
+  <ol class="mb-4">
+    {% for post in site.categories.ruby limit: 5 %}
+      <li class="mb-1 flex items-baseline justify-between gap-3">
+        <a href="{{ post.url }}">{{ post.title }}</a>
+        <small class="flex-none text-gray-400 dark:text-gray-500">{{ post.date | date_to_string: 'ordinal', 'US' }}</small>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <p class="prose dark:prose-invert max-w-none">
+    Browse <a href="/ruby/">all Ruby articles</a>, see <a href="/now/">what I'm doing now</a>, or go to the
+    <a href="/">home page</a>.
+  </p>
+</article>
