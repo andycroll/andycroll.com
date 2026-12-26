@@ -150,7 +150,7 @@ layout: default
                 <span class="text-stone-500 dark:text-stone-400">{{ update.label }}:</span>
                 <a class="{{ link }}" href="{{ update.url }}">{{ update.name }}</a>
               </span>
-              <small class="flex-none text-gray-400 dark:text-gray-500">{{ update.date | date_to_string: 'ordinal', 'US' }}</small>
+              <small class="flex-none text-gray-500 dark:text-gray-400">{{ update.date | date_to_string: 'ordinal', 'US' }}</small>
             </li>
           {% endfor %}
         </ol>

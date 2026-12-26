@@ -24,7 +24,7 @@ description: "Other writings"
                 {{- word -}}
               {%- endfor %}
             </a>
-            <small class="text-gray-400">{{ post.date | date_to_long_string: 'ordinal', 'US' }}</small>
+            <small class="text-gray-500 dark:text-gray-400">{{ post.date | date_to_long_string: 'ordinal', 'US' }}</small>
           </li>
         {% endif %}
       {% endfor %}
