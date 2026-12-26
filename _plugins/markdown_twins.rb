@@ -20,7 +20,7 @@ module MarkdownTwins
 
   def twinable?(doc)
     return false unless doc.url
-    doc.url.end_with?("/") || doc.url.end_with?(".html")
+    doc.url.end_with?("/")
   end
 
   def twin_body(doc)
