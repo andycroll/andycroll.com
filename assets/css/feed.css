@@ -1,0 +1,82 @@
+@font-face {
+  font-family: "merriweatherregular";
+  src: url("/fonts/merriweather-regular-webfont.woff2") format("woff2"), url("/fonts/merriweather-regular-webfont.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --page: #fff;
+  --text: #292524;
+  --muted: #78716c;
+  --rule: #d6d3d1;
+  --accent: #b91c1c;
+  --banner: #f8fafc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f172a;
+    --text: #e7e5e4;
+    --muted: #a8a29e;
+    --rule: #44403c;
+    --accent: #f87171;
+    --banner: #1e293b;
+  }
+}
+
+feed {
+  display: block;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  background: var(--page);
+  color: var(--text);
+  font: 1.0625rem/1.6 ui-sans-serif, system-ui, sans-serif;
+}
+
+feed::before {
+  content: "This is a web feed. Copy this page's address into a feed reader, such as NetNewsWire, Feedbin or Reeder, to get new posts as they come out. Visit andycroll.com to read them in the browser.";
+  display: block;
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0.25rem;
+  background: var(--banner);
+}
+
+feed > title {
+  display: block;
+  margin-bottom: 1.5rem;
+  font: 2.25rem/1.2 "merriweatherregular", Georgia, serif;
+}
+
+feed > title::after {
+  content: " — recent posts";
+  color: var(--muted);
+}
+
+entry {
+  display: block;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+entry > title {
+  display: block;
+  font: 1.25rem/1.4 "merriweatherregular", Georgia, serif;
+}
+
+feed > entry > updated {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+link,
+id,
+updated,
+author,
+generator,
+content {
+  display: none;
+}
