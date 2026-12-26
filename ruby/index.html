@@ -10,6 +10,8 @@ redirect_from:
   <a class="inline-block mb-2" href="/ruby/">
     <img
       src="/images/onerubything-horizontal.svg"
+      width="1350"
+      height="200"
       class="w-auto h-6 mb-2 dark:invert"
       alt="One Ruby Thing"
     >
@@ -44,7 +46,7 @@ redirect_from:
             {{- word -}}
           {%- endfor %}
         </a>
-        <small class="flex-none text-gray-400 dark:text-gray-500">{{ post.date | date_to_string: 'ordinal', 'US' }}</small>
+        <small class="flex-none text-gray-500 dark:text-gray-400">{{ post.date | date_to_string: 'ordinal', 'US' }}</small>
       </li>
     {% endfor %}
   </ol>

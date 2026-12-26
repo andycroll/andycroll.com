@@ -13,6 +13,8 @@ description: "CTO at CoverageBook, Rubyist, Conference Organizer, Speaker, Boots
     <a class="block" href="/ruby/">
       <img
         src="/images/onerubything-horizontal.svg"
+        width="1350"
+        height="200"
         class="w-auto h-6 mb-2 dark:invert"
         alt="One Ruby Thing"
       >
@@ -46,7 +48,7 @@ description: "CTO at CoverageBook, Rubyist, Conference Organizer, Speaker, Boots
               {{- word -}}
             {%- endfor %}
           </a>
-          <small class="flex-none text-gray-400 dark:text-gray-500">{{ post.date | date_to_string: 'ordinal', 'US' }}</small>
+          <small class="flex-none text-gray-500 dark:text-gray-400">{{ post.date | date_to_string: 'ordinal', 'US' }}</small>
         </li>
       {% endfor %}
     </ol>
@@ -72,15 +74,15 @@ description: "CTO at CoverageBook, Rubyist, Conference Organizer, Speaker, Boots
   <ul>
     <li class="mb-1 flex items-baseline justify-between gap-3">
       <a class="flex-none" href="https://btnbuses.andycroll.com">Bus Timetables</a>
-      <small class="text-right text-gray-400 dark:text-gray-500">Brighton bus timetables for stops near you</small>
+      <small class="text-right text-gray-500 dark:text-gray-400">Brighton bus timetables for stops near you</small>
     </li>
     <li class="mb-1 flex items-baseline justify-between gap-3">
       <a class="flex-none" href="https://weekly.andycroll.com">Printable Week Planner</a>
-      <small class="text-right text-gray-400 dark:text-gray-500">A printable A4 landscape week planner</small>
+      <small class="text-right text-gray-500 dark:text-gray-400">A printable A4 landscape week planner</small>
     </li>
     <li class="mb-1 flex items-baseline justify-between gap-3">
       <a class="flex-none" href="https://dotgrid.andycroll.com">Dot Grid</a>
-      <small class="text-right text-gray-400 dark:text-gray-500">Printable dot grid paper</small>
+      <small class="text-right text-gray-500 dark:text-gray-400">Printable dot grid paper</small>
     </li>
   </ul>
 </div>
@@ -103,7 +105,7 @@ description: "CTO at CoverageBook, Rubyist, Conference Organizer, Speaker, Boots
               {{- word -}}
             {%- endfor %}
           </a>
-          <small class="flex-none text-gray-400 dark:text-gray-500">{{ post.date | date_to_string: 'ordinal', 'US' }}</small>
+          <small class="flex-none text-gray-500 dark:text-gray-400">{{ post.date | date_to_string: 'ordinal', 'US' }}</small>
         </li>
         {% assign other_post_count = other_post_count | plus: 1 %}
       {% else %}
