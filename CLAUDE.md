@@ -23,6 +23,9 @@ JEKYLL_ENV=development bundle exec jekyll build --future
 
 # Create a new post (jekyll-compose)
 bundle exec jekyll post "Post Title"
+
+# Run the plugin tests (Minitest, in test/)
+bundle exec ruby -Itest -e 'Dir["test/**/*_test.rb"].each { |f| require_relative f }'
 ```
 
 **Ruby version**: see `.ruby-version`

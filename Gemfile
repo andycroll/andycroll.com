@@ -12,3 +12,4 @@ gem "jekyll-tailwind", group: [:jekyll_plugins]
 gem "logger"
 gem "webrick"
 gem "ferrum"
+gem "minitest", "~> 6.1", group: :test
